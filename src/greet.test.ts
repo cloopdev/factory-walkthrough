@@ -74,3 +74,12 @@ test('greet preserves case', () => {
 test('greet preserves case with whitespace', () => {
   expect(greet('  aDa  ')).toBe('Hello, aDa!');
 });
+
+// Unicode whitespace regression cases
+test('greet with non-breaking space', () => {
+  expect(greet('\u00a0Ada\u00a0')).toBe('Hello, Ada!');
+});
+
+test('greet with em space', () => {
+  expect(greet('\u2003Ada\u2003')).toBe('Hello, Ada!');
+});
